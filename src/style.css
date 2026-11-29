@@ -391,6 +391,7 @@ button { font: inherit; color: inherit; }
 .baseline-learn { color: var(--ink); }
 .baseline-legal { transition: color 160ms; }
 .baseline-legal:hover { color: var(--ink); }
+.baseline-button { padding: 0; border: 0; background: none; font: inherit; letter-spacing: inherit; text-transform: inherit; color: inherit; cursor: pointer; }
 
 @media (max-width: 959px) {
   .hero { grid-template-columns: minmax(0, 1fr); gap: 56px; }
