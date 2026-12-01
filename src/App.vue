@@ -9,6 +9,7 @@ interface Release { status: 'available' | 'unavailable' | 'error'; builds?: Buil
 const RELEASES_URL = 'https://github.com/jensen-org/releases/releases'
 const DOCS_URL = 'https://docs.jensen-ide.com/'
 const LICENSE_URL = 'https://github.com/jensen-org/releases/blob/main/LICENSE.md'
+const PRIVACY_URL = 'https://docs.jensen-ide.com/safety/privacy/'
 
 type TabId = Platform | 'mobile'
 
@@ -183,6 +184,8 @@ onMounted(async () => {
       </span>
       <a class="baseline-learn" :href="DOCS_URL">Learn more <span aria-hidden="true">↗</span></a>
       <a class="baseline-legal" :href="LICENSE_URL">Jensen EULA 1.0</a>
+      <a class="baseline-legal" :href="PRIVACY_URL">Privacy</a>
+      <button type="button" class="baseline-legal baseline-button" data-cc="show-preferencesModal">Cookie settings</button>
     </footer>
   </div>
 </template>

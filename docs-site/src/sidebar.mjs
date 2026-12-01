@@ -63,6 +63,7 @@ export const sidebar = [
       { label: 'Worktrees', slug: 'safety/worktrees' },
       { label: 'The git guard', slug: 'safety/git-guard' },
       { label: 'Undo and the session trace', slug: 'safety/undo-and-the-session-trace' },
+      { label: 'Privacy', slug: 'safety/privacy' },
     ],
   },
   {
