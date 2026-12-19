@@ -36,6 +36,25 @@ describe('release card', () => {
     expect(wrapper.find('.releases-link[href="https://github.com/jensen-org/releases/releases"]').exists()).toBe(true)
   })
 
+  it('lets a download count itself through data attributes and never through script', async () => {
+    globalThis.fetch = vi.fn(() => response({ status: 'available', releaseUrl: 'https://github.com/r', builds: [mac('v1.4.0', 26004684)] })) as unknown as typeof fetch
+    const wrapper = mountApp()
+    await vi.waitFor(() => expect(wrapper.findAll('a[download]')).toHaveLength(1))
+    const link = wrapper.find('a[download]')
+    expect(link.attributes('data-simple-event')).toBe('download_macos_dmg')
+    expect(link.attributes('data-simple-event-os')).toBe('macos')
+    expect(link.attributes('data-simple-event-format')).toBe('dmg')
+    expect(link.attributes('href')).toContain('github.com')
+  })
+
+  it('tells the visitor which analytics the site uses and asks for nothing', () => {
+    const wrapper = mountApp()
+    const notice = wrapper.find('.baseline-notice')
+    expect(notice.text()).toBe('This site uses Simple Analytics')
+    expect(notice.attributes('href')).toBe('https://docs.jensen-ide.com/safety/privacy/')
+    expect(wrapper.find('[role="dialog"]').exists()).toBe(false)
+  })
+
   it('keeps a disabled download button while the release is loading', () => {
     globalThis.fetch = vi.fn(() => new Promise(() => {})) as unknown as typeof fetch
     const wrapper = mountApp()

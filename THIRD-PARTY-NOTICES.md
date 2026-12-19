@@ -1004,10 +1004,6 @@ Regenerate this file with `scripts/third-party-notices.sh`.
 | `@types/validator` | 13.15.10 | MIT |
 | `@types/web-bluetooth` | 0.0.20 | MIT |
 | `@upsetjs/venn.js` | 2.0.0 | MIT |
-| `@vercel/blob` | 2.8.0 | Apache-2.0 |
-| `@vercel/cli-config` | 0.2.4 | Apache-2.0 |
-| `@vercel/cli-exec` | 1.0.1 | Apache-2.0 |
-| `@vercel/oidc` | 3.8.5 | Apache-2.0 |
 | `@vitejs/plugin-vue` | 6.0.8 | MIT |
 | `@vitest/expect` | 3.2.6 | MIT |
 | `@vitest/mocker` | 3.2.6 | MIT |

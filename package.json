@@ -8,19 +8,21 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "vue-tsc --noEmit && vite build",
+    "build": "vue-tsc --noEmit && tsc -p worker && vite build",
     "preview": "vite preview",
-    "typecheck": "vue-tsc --noEmit",
+    "typecheck": "vue-tsc --noEmit && tsc -p worker",
     "test": "vitest run --config vitest.config.ts",
     "lint": "eslint . --ext .ts,.vue",
     "test:e2e": "playwright test",
-    "og": "bun scripts/og.ts"
+    "og": "bun scripts/og.ts",
+    "edge": "bun run build && wrangler dev",
+    "deploy": "bun run build && wrangler deploy"
   },
   "dependencies": {
-    "@vercel/analytics": "^2.0.1",
     "vue": "^3.5.0"
   },
   "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261217.1",
     "@playwright/test": "1.59.1",
     "@types/node": "latest",
     "@typescript-eslint/parser": "8.59.0",
@@ -32,6 +34,7 @@
     "typescript": "5.9.3",
     "vite": "^8.0.0",
     "vitest": "latest",
-    "vue-tsc": "3.2.7"
+    "vue-tsc": "3.2.7",
+    "wrangler": "^4.176.0"
   }
 }

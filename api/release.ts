@@ -43,14 +43,15 @@ export function selectReleases(payload: unknown): ReleaseResponse {
   return { status: 'available', builds, releaseUrl: builds[0].releaseUrl }
 }
 
-type VercelRequest = { method?: string }
-type VercelResponse = { status: (code: number) => VercelResponse; json: (value: unknown) => VercelResponse; setHeader: (name: string, value: string) => VercelResponse }
-export default async function handler(request: VercelRequest, response: VercelResponse) {
-  response.setHeader('Cache-Control', 's-maxage=30, stale-while-revalidate=300')
-  if (request.method !== 'GET') return response.status(405).json({ status: 'error', code: 'METHOD_NOT_ALLOWED', releaseUrl: releasesUrl })
+const json = (body: ReleaseResponse, status: number, cache: string) =>
+  new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json', 'Cache-Control': cache, 'X-Content-Type-Options': 'nosniff' } })
+export const RELEASE_CACHE = 'public, max-age=30, stale-while-revalidate=300'
+export async function handleRelease(request: Request, token?: string): Promise<Response> {
+  if (request.method !== 'GET') return json({ status: 'error', code: 'METHOD_NOT_ALLOWED', releaseUrl: releasesUrl }, 405, 'no-store')
   try {
-    const upstream = await fetch(`https://api.github.com/repos/${repo}/releases?per_page=100`, { headers: { Accept: 'application/vnd.github+json', ...(process.env.GITHUB_TOKEN ? { Authorization: `Bearer ${process.env.GITHUB_TOKEN}` } : {}) } })
-    if (!upstream.ok) return response.status(200).json({ status: 'error', code: upstream.status === 403 || upstream.status === 429 ? 'RATE_LIMITED' : 'UPSTREAM_UNAVAILABLE', releaseUrl: releasesUrl })
-    return response.status(200).json(selectReleases(await upstream.json()))
-  } catch { return response.status(200).json({ status: 'error', code: 'UPSTREAM_UNAVAILABLE', releaseUrl: releasesUrl }) }
+    const upstream = await fetch(`https://api.github.com/repos/${repo}/releases?per_page=100`, { headers: { Accept: 'application/vnd.github+json', 'User-Agent': 'jensen-site', ...(token ? { Authorization: `Bearer ${token}` } : {}) } })
+    if (!upstream.ok) return json({ status: 'error', code: upstream.status === 403 || upstream.status === 429 ? 'RATE_LIMITED' : 'UPSTREAM_UNAVAILABLE', releaseUrl: releasesUrl }, 200, 'no-store')
+    const result = selectReleases(await upstream.json())
+    return json(result, 200, result.status === 'error' ? 'no-store' : RELEASE_CACHE)
+  } catch { return json({ status: 'error', code: 'UPSTREAM_UNAVAILABLE', releaseUrl: releasesUrl }, 200, 'no-store') }
 }
