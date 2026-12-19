@@ -47,11 +47,9 @@ describe('release card', () => {
     expect(link.attributes('href')).toContain('github.com')
   })
 
-  it('tells the visitor which analytics the site uses and asks for nothing', () => {
+  it('shows no analytics notice and no consent dialog', () => {
     const wrapper = mountApp()
-    const notice = wrapper.find('.baseline-notice')
-    expect(notice.text()).toBe('This site uses Simple Analytics')
-    expect(notice.attributes('href')).toBe('https://docs.jensen-ide.com/safety/privacy/')
+    expect(wrapper.find('.baseline-notice').exists()).toBe(false)
     expect(wrapper.find('[role="dialog"]').exists()).toBe(false)
   })
 

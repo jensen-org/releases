@@ -389,8 +389,8 @@ button { font: inherit; color: inherit; }
 .baseline-status { display: flex; align-items: center; gap: 10px; }
 .baseline-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--ink); }
 .baseline-learn { color: var(--ink); }
-.baseline-notice, .baseline-legal { transition: color 160ms; }
-.baseline-notice:hover, .baseline-legal:hover { color: var(--ink); }
+.baseline-legal { transition: color 160ms; }
+.baseline-legal:hover { color: var(--ink); }
 
 @media (max-width: 959px) {
   .hero { grid-template-columns: minmax(0, 1fr); gap: 56px; }
@@ -411,7 +411,6 @@ button { font: inherit; color: inherit; }
   .tag-left { left: 4px; transform: translateY(-50%) rotate(180deg); }
   .tag-right { right: 4px; }
   .baseline-learn { display: none; }
-  .baseline { flex-wrap: wrap; row-gap: 8px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

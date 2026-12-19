@@ -8,7 +8,6 @@ interface Release { status: 'available' | 'unavailable' | 'error'; builds?: Buil
 
 const RELEASES_URL = 'https://github.com/jensen-org/releases/releases'
 const DOCS_URL = 'https://docs.jensen-ide.com/'
-const PRIVACY_URL = 'https://docs.jensen-ide.com/safety/privacy/'
 const LICENSE_URL = 'https://github.com/jensen-org/releases/blob/main/LICENSE.md'
 
 type TabId = Platform | 'mobile'
@@ -200,7 +199,6 @@ onMounted(async () => {
         {{ version ? `Beta ${version}` : 'Beta' }}
       </span>
       <a class="baseline-learn" :href="DOCS_URL">Learn more <span aria-hidden="true">↗</span></a>
-      <a class="baseline-notice" :href="PRIVACY_URL">This site uses Simple Analytics</a>
       <a class="baseline-legal" :href="LICENSE_URL">Jensen EULA 1.0</a>
     </footer>
   </div>
