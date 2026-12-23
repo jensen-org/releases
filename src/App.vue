@@ -9,7 +9,6 @@ interface Release { status: 'available' | 'unavailable' | 'error'; builds?: Buil
 const RELEASES_URL = 'https://github.com/jensen-org/releases/releases'
 const DOCS_URL = 'https://docs.jensen-ide.com/'
 const LICENSE_URL = 'https://github.com/jensen-org/releases/blob/main/LICENSE.md'
-const PRIVACY_URL = 'https://docs.jensen-ide.com/safety/privacy/'
 
 type TabId = Platform | 'mobile'
 
@@ -156,7 +155,16 @@ onMounted(async () => {
 
           <div :id="`panel-${platform}`" class="shelf-body" role="tabpanel" :aria-labelledby="`tab-${platform}`">
             <p v-if="mobile" class="mobile-message">Wow mobile version? maybe later ;)</p>
-            <a v-else-if="primary" class="cta" :href="primary.downloadUrl" :aria-label="label" download>
+            <a
+              v-else-if="primary"
+              class="cta"
+              :href="primary.downloadUrl"
+              :aria-label="label"
+              :data-simple-event="`download_${primary.platform}_${primary.format}`"
+              :data-simple-event-os="primary.platform"
+              :data-simple-event-format="primary.format"
+              download
+            >
               {{ action }}<span class="cta-arrow" aria-hidden="true">↓</span>
             </a>
             <button v-else class="cta" type="button" disabled>
@@ -166,7 +174,15 @@ onMounted(async () => {
             <div v-if="!mobile" class="shelf-facts">
               <p class="shelf-summary">{{ summary }}</p>
               <span class="shelf-links">
-                <a v-if="alternate" class="releases-link" :href="alternate.downloadUrl" download>.{{ alternate.format }} package</a>
+                <a
+                  v-if="alternate"
+                  class="releases-link"
+                  :href="alternate.downloadUrl"
+                  :data-simple-event="`download_${alternate.platform}_${alternate.format}`"
+                  :data-simple-event-os="alternate.platform"
+                  :data-simple-event-format="alternate.format"
+                  download
+                >.{{ alternate.format }} package</a>
                 <a class="releases-link" :href="RELEASES_URL">View GitHub Releases ↗</a>
               </span>
             </div>
@@ -184,8 +200,6 @@ onMounted(async () => {
       </span>
       <a class="baseline-learn" :href="DOCS_URL">Learn more <span aria-hidden="true">↗</span></a>
       <a class="baseline-legal" :href="LICENSE_URL">Jensen EULA 1.0</a>
-      <a class="baseline-legal" :href="PRIVACY_URL">Privacy</a>
-      <button type="button" class="baseline-legal baseline-button" data-cc="show-preferencesModal">Cookie settings</button>
     </footer>
   </div>
 </template>

@@ -1,11 +1,29 @@
-import { readFileSync, existsSync } from 'node:fs'
+import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 
 describe('deployment safety', () => {
+  const headers = () => readFileSync('public/_headers', 'utf8')
   it('defines catch-all security headers', () => {
-    const config = readFileSync('vercel.json', 'utf8')
+    const config = headers()
     for (const header of ['Content-Security-Policy', 'X-Frame-Options', 'X-Content-Type-Options', 'Referrer-Policy', 'Permissions-Policy']) expect(config).toContain(header)
-    expect(config).toContain('"source":"/(.*)"')
+    expect(config).toMatch(/^\/\*$/m)
+  })
+  it('allows the analytics hosts and no inline script', () => {
+    const csp = headers().match(/Content-Security-Policy: (.*)/)?.[1] ?? ''
+    expect(csp).toMatch(/script-src 'self' https:\/\/scripts\.simpleanalyticscdn\.com;/)
+    expect(csp).toContain("connect-src 'self' https://queue.simpleanalyticscdn.com")
+    expect(csp).not.toMatch(/script-src[^;]*'unsafe-inline'/)
+  })
+  it('never asks for consent and never gates a download on analytics', () => {
+    const page = readFileSync('index.html', 'utf8')
+    expect(page).toContain('https://scripts.simpleanalyticscdn.com/latest.js')
+    expect(page).not.toContain('data-collect-dnt')
+    const manifest = readFileSync('package.json', 'utf8')
+    expect(manifest).not.toMatch(/cookieconsent|@vercel\/analytics/)
+  })
+  it('names no service that hosts the site in text a visitor can read', () => {
+    const files = ['index.html', 'README.md', 'CONTRIBUTING.md', 'src/App.vue', ...readdirSync('docs-site/src/content/docs', { recursive: true, encoding: 'utf8' }).filter((name) => name.endsWith('.md')).map((name) => `docs-site/src/content/docs/${name}`)]
+    for (const file of files) expect(readFileSync(file, 'utf8'), file).not.toMatch(/vercel|cloudflare|workers\.dev/i)
   })
   it('contains no server token in the production bundle', () => {
     if (!existsSync('dist')) return

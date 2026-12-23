@@ -1,35 +1,36 @@
 ---
-title: Privacy
-description: What the Jensen website measures and only after you accept, what the app collects, and how to change your choice.
+title: Privacy of this website
+description: The one analytics service this website uses, what it counts, and why you are never asked to accept anything.
 ---
 
-This page covers the Jensen website at www.jensen-ide.com and the Jensen app.
+This website counts visits and downloads with **Simple Analytics**. It uses nothing else to measure
+you, and it never asks you to accept anything, because **Simple Analytics** sets no cookie and
+stores nothing on your device.
 
-## The website
+## What is counted
 
-The website counts page views and download clicks with Vercel Analytics. It does this only after you press Accept all or turn on Analytics in the preferences. Until then nothing is measured, and Vercel's analytics script is not loaded.
+* A page view, with the page address and the website you came from.
+* Whether the visit is new, worked out from the referring website. No cookie or address is used for this.
+* The time of the visit and the kind of browser and system, as a coarse category.
+* A download click, as an event named after the system and format, for example `download_macos_dmg`.
 
-When you accept, the measurement sends:
+## What is not collected
 
-- the page you opened and the page you came from
-- your country, as a coarse location
-- your operating system, browser and device type
-- on a download click, your operating system tab and the package format you chose
+* No cookies and no local storage. You can check this in your browser tools.
+* No IP address. **Simple Analytics** drops it from every request.
+* No fingerprinting and no tracking across other websites.
+* Nothing you type. This website has no forms.
 
-The website sets one cookie of its own, named `cc_cookie`, which stores whether you accepted or rejected. It is needed to remember your choice, so it is set whatever you choose.
+If your browser sends Do Not Track, your visit is not counted at all.
 
-Fonts and images are served from the website itself. No font provider and no other third party is contacted.
+## Downloads never wait for analytics
 
-### Vercel
+A download button is an ordinary link. If you block the analytics script, the page and every download still work, and nothing is counted.
 
-Vercel Inc. runs the analytics and receives this data as our processor. Vercel states that it is certified under the EU-U.S. Data Privacy Framework and that this covers transfers from the EU, the UK and Switzerland. Read [Vercel's compliance statement](https://vercel.com/docs/security/compliance).
+## Where the downloads come from
 
-Vercel describes its analytics as working without third party cookies. It identifies a visitor with a hash made from the incoming request and discards the session after 24 hours. Read [Vercel's analytics privacy page](https://vercel.com/docs/analytics/privacy-policy). That page does not say whether first party cookies or local storage are used, and it does not say whether a consent banner is required. We do not claim either way, so we ask for your consent before loading it.
+The download buttons lead to the project's releases on GitHub. GitHub handles the download under its own privacy statement.
 
-### Change your choice
+## Questions
 
-Use Cookie settings in the footer of the website at any time. When you withdraw consent the page reloads without the analytics script.
-
-## The app
-
-The Jensen app has no account and collects no telemetry, analytics or crash reports. Setup lists every host the app contacts on its own, and what each request sends, before the first contact happens. Your code and prompts go only to the assistant and the forge you choose, under your own terms with them.
+Write to the contact address in the [license](https://github.com/jensen-org/releases/blob/main/LICENSE.md).

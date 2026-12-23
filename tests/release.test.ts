@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import handler, { MAX_BUILDS, classifyAsset, selectReleases } from '../api/release'
+import { MAX_BUILDS, classifyAsset, handleRelease, selectReleases } from '../api/release'
 const release = (date: string, assets: unknown[], extra = {}) => ({ tag_name: `v${date.slice(0, 4)}`, published_at: date, html_url: 'https://github.com/jensen-org/releases/releases/v1', assets, ...extra })
 const asset = (name: string, extra = {}) => ({ name, size: 100, browser_download_url: `https://github.com/jensen-org/releases/releases/download/${name}`, ...extra })
 describe('release selection', () => {
@@ -13,7 +13,34 @@ describe('release selection', () => {
   it('still refuses an asset hosted away from github', () => { expect(selectReleases([release('2024-01-01', [asset('x_amd64.deb', { browser_download_url: 'https://evil.example/x_amd64.deb' })])]).status).toBe('unavailable') })
 })
 describe('release handler', () => {
-  const response = () => { const result: Record<string, unknown> = {}; const out = { status: (code: number) => { result.code = code; return out }, json: (body: unknown) => { result.body = body; return out }, setHeader: (name: string, value: string) => { result[name] = value; return out } }; return { result, out } }
-  it('handles method and upstream failures with cache headers', async () => { const method = response(); await handler({ method: 'POST' }, method.out); expect(method.result.code).toBe(405); const upstream = response(); globalThis.fetch = (async () => ({ ok: false, status: 429 })) as unknown as typeof fetch; await handler({ method: 'GET' }, upstream.out); expect(upstream.result['Cache-Control']).toContain('stale-while-revalidate'); expect((upstream.result.body as { code: string }).code).toBe('RATE_LIMITED') })
-  it('handles malformed JSON and rejected fetch', async () => { const malformed = response(); globalThis.fetch = (async () => ({ ok: true, json: async () => ({ nope: true }) })) as unknown as typeof fetch; await handler({ method: 'GET' }, malformed.out); expect((malformed.result.body as { code: string }).code).toBe('MALFORMED_RESPONSE'); const rejected = response(); globalThis.fetch = (async () => { throw new Error('network') }) as unknown as typeof fetch; await handler({ method: 'GET' }, rejected.out); expect((rejected.result.body as { code: string }).code).toBe('UPSTREAM_UNAVAILABLE') })
+  const get = (method = 'GET') => new Request('https://site.test/api/release', { method })
+  const body = async (response: Response) => (await response.json()) as { code?: string; status: string }
+  it('refuses other methods and never caches a failure', async () => {
+    const method = await handleRelease(get('POST'))
+    expect(method.status).toBe(405)
+    expect(method.headers.get('Cache-Control')).toBe('no-store')
+    globalThis.fetch = (async () => ({ ok: false, status: 429 })) as unknown as typeof fetch
+    const limited = await handleRelease(get())
+    expect((await body(limited)).code).toBe('RATE_LIMITED')
+    expect(limited.headers.get('Cache-Control')).toBe('no-store')
+  })
+  it('caches a good answer and sends the token only when one is set', async () => {
+    let sent: Record<string, string> = {}
+    globalThis.fetch = (async (_url: string, init: { headers: Record<string, string> }) => { sent = init.headers; return { ok: true, json: async () => [release('2024-01-01', [asset('x-arm64.dmg')])] } }) as unknown as typeof fetch
+    const ok = await handleRelease(get(), 'secret')
+    expect((await body(ok)).status).toBe('available')
+    expect(ok.headers.get('Cache-Control')).toContain('stale-while-revalidate')
+    expect(ok.headers.get('X-Content-Type-Options')).toBe('nosniff')
+    expect(sent.Authorization).toBe('Bearer secret')
+    await handleRelease(get())
+    expect(sent.Authorization).toBeUndefined()
+  })
+  it('reports malformed JSON and a rejected fetch without caching them', async () => {
+    globalThis.fetch = (async () => ({ ok: true, json: async () => ({ nope: true }) })) as unknown as typeof fetch
+    const malformed = await handleRelease(get())
+    expect((await body(malformed)).code).toBe('MALFORMED_RESPONSE')
+    expect(malformed.headers.get('Cache-Control')).toBe('no-store')
+    globalThis.fetch = (async () => { throw new Error('network') }) as unknown as typeof fetch
+    expect((await body(await handleRelease(get()))).code).toBe('UPSTREAM_UNAVAILABLE')
+  })
 })
