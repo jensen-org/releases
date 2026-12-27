@@ -1,5 +1,4 @@
 import { gsap } from 'gsap'
-import { motionPaused } from '@/three/loop'
 
 export function liquidFilter(target: HTMLElement, filter: SVGFilterElement) {
   const offset = filter.querySelector('feOffset')!
@@ -18,7 +17,6 @@ export function liquidFilter(target: HTMLElement, filter: SVGFilterElement) {
 
   return {
     stir(x: number, y: number, distance: number) {
-      if (motionPaused.value) return
       toX(x * 40)
       toY(y * 24)
       gsap.to(state, { scale: Math.min(5, 1.5 + distance * 0.2), duration: 0.35, ease: 'power2.out', overwrite: 'auto', onUpdate: apply })

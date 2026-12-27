@@ -1,7 +1,7 @@
 import { gsap } from 'gsap'
 import type { ReliefHandle } from '../types'
 import type { Engine } from './engine'
-import { motionPaused, type Drawable } from './loop'
+import { type Drawable } from './loop'
 
 const clamp = (x: number, a: number, b: number) => (x < a ? a : x > b ? b : x)
 
@@ -54,7 +54,7 @@ export abstract class Piece implements Drawable {
   }
 
   get still() {
-    return this.reduced || motionPaused.value
+    return this.reduced
   }
 
   abstract prepare(engine: Engine): Promise<unknown>

@@ -2,7 +2,6 @@ import { gsap } from 'gsap'
 import { onBeforeUnmount, onMounted, type Ref, watch } from 'vue'
 import { BREAKPOINT } from '@/lib/breakpoints'
 import type { ReliefHandle } from '@/types'
-import { motionPaused } from '@/three/loop'
 import { createAct } from './cardActs'
 import { clearStyles, docTop, entrances, HEADER, riseWords, useMotion, useMoving, useTick, viewHeight } from './motion'
 import { addZone, step } from './scroll'
@@ -14,8 +13,7 @@ export function useManifesto(root: Ref<HTMLElement | null>, piece: () => ReliefH
   const timers: gsap.core.Tween[] = []
   let holding = false
 
-  const play = (card: HTMLElement) => void timers.push(gsap.delayedCall(0.3, () => void (motionPaused.value ? acts.get(card)?.complete() : acts.get(card)?.play())))
-  watch(motionPaused, (paused) => paused && acts.forEach((act) => act.complete()))
+  const play = (card: HTMLElement) => void timers.push(gsap.delayedCall(0.3, () => void (acts.get(card)?.play())))
 
   const dropActs = () => {
     observers.splice(0).forEach((o) => o.disconnect())

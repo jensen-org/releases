@@ -17,8 +17,6 @@ html.x-held { overscroll-behavior-x: none; }
 
 @media (--lt-900) { .g2 { grid-template-columns: minmax(0, 1fr); row-gap: 16px; } }
 
-html.motion-paused *, html.motion-paused *::before, html.motion-paused *::after { animation-play-state: paused !important; }
-.motion-toggle { display: grid; place-content: center; width: 44px; height: 44px; margin-left: auto; margin-right: 16px; padding: 0; background: none; border: 0; color: var(--ink); cursor: pointer; }
 
 /* opening */
 .op, .op-stage { position: relative; }

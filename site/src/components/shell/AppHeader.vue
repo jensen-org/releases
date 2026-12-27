@@ -3,7 +3,6 @@ import { onKeyStroke } from '@vueuse/core'
 import Button from 'primevue/button'
 import { ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
-import MotionToggle from '../motion/MotionToggle.vue'
 import JensenMark from './JensenMark.vue'
 import { NAV } from './nav'
 
@@ -16,7 +15,6 @@ onKeyStroke('Escape', () => (open.value = false))
 <template>
   <header class="top">
     <RouterLink to="/" class="brand" aria-label="Jensen, home"><JensenMark :size="30" /><span>Jensen</span></RouterLink>
-    <MotionToggle />
     <nav aria-label="Main" class="links">
       <RouterLink v-for="item in NAV" :key="item.label" :to="item.to" class="ln">{{ item.label }}</RouterLink>
     </nav>

@@ -8,12 +8,12 @@ We want everyone to be able to use jensen-ide.com. We work towards level AA of t
 
 - Pages can be read and downloads reached with a keyboard.
 - Images and 3D shapes have text descriptions.
-- Motion is reduced when your system asks for reduced motion, and a button in the header pauses moving parts.
+- Motion is reduced when your system asks for reduced motion.
 
 ## Known limits
 
 - The long animated pages control scrolling in ways that may be harder with some assistive technology.
-- The scripted agent run in the demo does not stop with the pause button.
+- Some parts move on their own for more than five seconds and have no pause button. Your system’s reduced motion setting stops the animations.
 - The demo imitates a desktop app and works best on a large screen.
 - We have not yet tested with screen readers on real devices.
 

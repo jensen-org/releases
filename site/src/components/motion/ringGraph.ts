@@ -6,11 +6,21 @@ export interface RingView { cx: number; cy: number; g: number; draw: number; hot
 
 const SAMPLES = 28
 
-export function createRing(canvas: HTMLCanvasElement) {
+const MODULES = ['auth/token', 'money', 'cache', 'date', 'env', 'events', 'logger', 'retry']
+
+export interface RingTarget { path: string; name: string; total: number }
+
+export function pickTarget(): RingTarget {
+  const repo = makeRepo()
+  const path = `packages/core/${gsap.utils.random(MODULES)}.ts`
+  return { path, name: path.slice('packages/core/'.length), total: repo.reach(repo.byPath[path]!, 'impact').count }
+}
+
+export function createRing(canvas: HTMLCanvasElement, path: string) {
   const repo = makeRepo()
   const graph = unit(repo)
-  const money = repo.byPath['packages/core/money.ts']!
-  const hops = repo.reach(money, 'impact').hops
+  const target = repo.byPath[path]!
+  const hops = repo.reach(target, 'impact').hops
   const edges = graph.edges.map((edge) => {
     const [x0, y0, x1, y1, x2, y2, x3, y3] = edge.p as [number, number, number, number, number, number, number, number]
     const points = new Float32Array(SAMPLES * 2)
@@ -25,7 +35,7 @@ export function createRing(canvas: HTMLCanvasElement) {
     return { points, key: graph.pos[edge.s]!.key, delay: ((Math.atan2(y0, x0) / (Math.PI * 2) + 1) % 1) * 0.55, hop: a != null && b != null && a !== b ? Math.max(a, b) : 0 }
   })
   const nodes = graph.pos.flatMap((p, i) =>
-    p ? [{ x: p.x, y: p.y, key: p.key, turn: (Math.atan2(p.y, p.x) / (Math.PI * 2) + 1) % 1, hop: hops[i], r: 2 + Math.sqrt(graph.degree[i] ?? 0) * 0.7, money: i === money }] : [],
+    p ? [{ x: p.x, y: p.y, key: p.key, turn: (Math.atan2(p.y, p.x) / (Math.PI * 2) + 1) % 1, hop: hops[i], r: 2 + Math.sqrt(graph.degree[i] ?? 0) * 0.7, target: i === target }] : [],
   )
 
   const style = getComputedStyle(canvas)
@@ -94,13 +104,13 @@ export function createRing(canvas: HTMLCanvasElement) {
       const f = smooth(n.turn * 0.5, n.turn * 0.5 + 0.2, v.draw)
       if (f <= 0) return
       const on = n.hop != null && keep > 0 && hot > n.hop * 0.17
-      const lit = on || (n.money && hot > 0 && keep > 0)
-      x.globalAlpha = f * mix(1, on || n.money ? 1 : 0.42, cool)
+      const lit = on || (n.target && hot > 0 && keep > 0)
+      x.globalAlpha = f * mix(1, on || n.target ? 1 : 0.42, cool)
       x.fillStyle = lit ? accent : tint(n.key, light)
       x.beginPath()
-      x.arc(cx + n.x * g, cy + n.y * g, (n.money && hot > 0 ? n.r + 3 * keep : n.r) * zoom * f, 0, 7)
+      x.arc(cx + n.x * g, cy + n.y * g, (n.target && hot > 0 ? n.r + 3 * keep : n.r) * zoom * f, 0, 7)
       x.fill()
-      if (n.money && hot > 0) {
+      if (n.target && hot > 0) {
         x.globalAlpha = keep
         x.lineWidth = 1.6
         x.strokeStyle = x.fillStyle

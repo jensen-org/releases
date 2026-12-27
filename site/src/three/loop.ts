@@ -1,5 +1,4 @@
 import { gsap } from 'gsap'
-import { ref, watch } from 'vue'
 import type { Engine } from './engine'
 
 export interface Drawable {
@@ -12,7 +11,6 @@ export interface Drawable {
   fail(error: unknown): void
 }
 
-export const motionPaused = ref(false)
 
 export class NoWebGL extends Error {}
 
@@ -57,7 +55,7 @@ let lastY = 0
 
 function tick(_time: number, delta: number) {
   const dt = Math.min(0.05, delta / 1000)
-  if (!motionPaused.value) T += dt
+  T += dt
   const y = window.scrollY
   if (delta < 200) {
     slow += (delta - slow) * 0.05
@@ -99,7 +97,6 @@ function onVisibility() {
 
 const WAKERS = { passive: true, capture: true }
 
-watch(motionPaused, wake)
 
 export function addPiece(engine: Engine, piece: Drawable) {
   if (!pieces.size) {

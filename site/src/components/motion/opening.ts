@@ -6,7 +6,6 @@ import { appCommands } from '@/lib/appBus'
 import type { ReliefHandle } from '@/types'
 import { clearStyles, docTop, HEADER, mix, smooth, unit, useMotion, useTick, viewHeight } from './motion'
 import { createRing } from './ringGraph'
-import { motionPaused } from '@/three/loop'
 import { addZone } from './scroll'
 
 export interface OpeningRefs {
@@ -16,6 +15,7 @@ export interface OpeningRefs {
   frame: Ref<HTMLElement | null>
   graph: Ref<HTMLCanvasElement | null>
   count: Ref<HTMLElement | null>
+  target: Ref<{ path: string }>
   app: Ref<HTMLElement | null>
   gate: Ref<HTMLElement | null>
   cue: Ref<HTMLElement | null>
@@ -114,8 +114,7 @@ export function useOpening(refs: OpeningRefs) {
       const t = intro.time()
       const end = intro.duration()
       if (!home && pos > 8 && t < end) {
-        if (motionPaused.value) intro.progress(1)
-        else if (intro.paused()) intro.timeScale(0.85).play()
+        if (intro.paused()) intro.timeScale(0.85).play()
       }
       if (!home && pos < 2 && t >= end) {
         home = gsap.timeline({
@@ -178,7 +177,7 @@ export function useOpening(refs: OpeningRefs) {
       const on = angle > 90 && state.done < 1
       canvas.style.visibility = on ? 'visible' : 'hidden'
       if (on) {
-        ring ??= createRing(canvas)
+        ring ??= createRing(canvas, refs.target.value.path)
         if (state.into > 0) find(now)
         const into = state.into
         const spot = spots ?? { x: w / 2, y: h / 2, g: g1 * 0.8 }

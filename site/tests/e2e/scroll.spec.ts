@@ -277,16 +277,6 @@ test('keyboard keys and focus are never held back', async ({ page, isMobile }) =
   await expect(page.locator('#download a, #download button').first()).toBeInViewport()
 })
 
-test('one button pauses everything that moves by itself', async ({ page }) => {
-  await open(page)
-  const toggle = page.getByRole('button', { name: 'Pause motion' })
-  await toggle.click()
-  await expect(page.getByRole('button', { name: 'Play motion' })).toBeVisible()
-  await expect(page.locator('html')).toHaveClass(/motion-paused/)
-  await jump(page, 40)
-  await expect(page.locator('.op-app')).toHaveCSS('pointer-events', 'auto', { timeout: 3000 })
-})
-
 test('the first screen is readable without scripts', async ({ browser, baseURL }) => {
   const context = await browser.newContext({ javaScriptEnabled: false, baseURL })
   const page = await context.newPage()

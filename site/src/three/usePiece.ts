@@ -1,6 +1,6 @@
 import { useEventListener, useIntersectionObserver, usePreferredReducedMotion, useResizeObserver } from '@vueuse/core'
 import { onBeforeUnmount, onMounted, ref, shallowRef, useTemplateRef, watch, watchEffect } from 'vue'
-import { acquireEngine, addPiece, describeFailure, motionPaused, releaseEngine, removePiece, wake } from './loop'
+import { acquireEngine, addPiece, describeFailure, releaseEngine, removePiece, wake } from './loop'
 import type { Piece, PieceOptions } from './pieces'
 
 export function usePiece(piece: Piece, props: Partial<PieceOptions> & { hostSelector?: string }) {
@@ -18,7 +18,7 @@ export function usePiece(piece: Piece, props: Partial<PieceOptions> & { hostSele
   }
   watchEffect(() => {
     piece.reduced = motion.value === 'reduce'
-    if (motion.value === 'reduce' || motionPaused.value) piece.leave()
+    if (motion.value === 'reduce') piece.leave()
     wake()
   })
   watch(() => props.kind, (kind) => {

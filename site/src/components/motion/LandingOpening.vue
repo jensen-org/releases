@@ -1,10 +1,11 @@
 <script setup lang="ts">
-import { defineAsyncComponent, hydrateOnIdle, useTemplateRef } from 'vue'
+import { defineAsyncComponent, hydrateOnIdle, onMounted, shallowRef, useTemplateRef } from 'vue'
 import SiteButton from '@/components/shell/SiteButton.vue'
 import ReliefShape from '@/components/three/ReliefShape.vue'
 import HoldBar from './HoldBar.vue'
 import { docTop, HEADER } from './motion'
 import { useOpening } from './opening'
+import { pickTarget } from './ringGraph'
 import { scrollToY } from './scroll'
 
 const LiveApp = defineAsyncComponent({ loader: () => import('@/components/app/LiveApp.vue'), hydrate: hydrateOnIdle() })
@@ -20,7 +21,10 @@ const gate = useTemplateRef<HTMLElement>('gate')
 const cue = useTemplateRef<HTMLElement>('cue')
 const hero = useTemplateRef<InstanceType<typeof ReliefShape>>('hero')
 
-const { skip, retell } = useOpening({ root, stage, lead, frame, graph, count, app, gate, cue, hero: () => hero.value?.handle })
+const target = shallowRef({ path: 'packages/core/money.ts', name: 'money.ts', total: 51 })
+onMounted(() => (target.value = pickTarget()))
+
+const { skip, retell } = useOpening({ root, stage, lead, frame, graph, target, count, app, gate, cue, hero: () => hero.value?.handle })
 
 const digits = Array.from({ length: 11 }, (_, i) => i % 10)
 
@@ -55,13 +59,13 @@ function toDownload(event: MouseEvent) {
             <div class="op-odo" aria-hidden="true">
               <span v-for="column in 2" :key="column" class="dg"><span data-digit><i v-for="(digit, i) in digits" :key="i">{{ digit }}</i></span></span>
             </div>
-            <p class="op-depend"><span class="op-total">51 </span>other files depend on <br /><span class="op-mark">money.ts</span></p>
+            <p class="op-depend"><span class="op-total">{{ target.total }} </span>other files depend on <br /><span class="op-mark">{{ target.name }}</span></p>
             <p class="op-sees">Your agent can ask for that list before editing.</p>
           </div>
         </div>
       </div>
       <div ref="app" class="op-app"><LiveApp @vue:mounted="retell" channel="main" height="var(--ide, min(760px, 80svh))" /></div>
-      <canvas role="img" aria-label="Graph of the files that depend on money.ts" ref="graph" class="op-graph" aria-hidden="true"></canvas>
+      <canvas role="img" :aria-label="`Graph of the files that depend on ${target.name}`" ref="graph" class="op-graph"></canvas>
       <span ref="cue" class="op-cue">Scroll to open it</span>
       <div ref="gate" class="op-gate"><HoldBar label="Keep scrolling" @next="skip"><SiteButton to="/demo" variant="secondary">Demo</SiteButton></HoldBar></div>
     </div>
