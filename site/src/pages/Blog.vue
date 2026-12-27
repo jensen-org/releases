@@ -7,8 +7,8 @@ const items = posts.map((post, index) => ({ key: post.slug, title: post.title, d
 
 <template>
   <section class="intro">
-    <h1>How we build Jensen.</h1>
-    <p>What worked and what we threw out.</p>
+    <h1>How we’re building Jensen.</h1>
+    <p>What’s worked, and what we ripped out.</p>
   </section>
   <FanCards :items="items">
     <template #body="{ index }">

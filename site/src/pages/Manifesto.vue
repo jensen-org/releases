@@ -26,19 +26,19 @@ const KINDS = [
       <div class="man-hold">
         <section class="man-st" data-mode="0" data-chaos="1">
           <h1>Never guess.</h1>
-          <p>We kept watching agents edit files without knowing what leaned on them. Things broke somewhere else.</p>
+          <p>We kept watching agents change a file with no clue what else was using it. Then something broke somewhere we weren’t looking.</p>
         </section>
         <section class="man-st" data-mode="1" data-chaos="0">
-          <h2 data-in="0">Jensen would sooner leave a gap than guess.</h2>
+          <h2 data-in="0">Jensen would rather leave a blank than make something up.</h2>
           <div>
-            <p data-in="160">You check a blank spot. You trust a line. So our lines come from your source, and a mere name match is listed apart.</p>
+            <p data-in="160">You’ll go check a blank. A line on a map, you just believe. So the lines come from your actual code, like an import. If it’s only a matching name, Jensen lists it separately.</p>
             <div data-play="ask" class="proof proof-ask"><AskPane /></div>
           </div>
         </section>
         <section class="man-st" data-mode="7" data-chaos="0">
-          <h2 data-in="0">When Jensen doesn’t know, it says so.</h2>
+          <h2 data-in="0">If Jensen doesn’t know, it’ll tell you.</h2>
           <div>
-            <p data-in="160">Four kinds of fact, kept apart.</p>
+            <p data-in="160">We keep four kinds of thing apart.</p>
             <div data-play="kinds" class="kinds">
               <div v-for="kind in KINDS" :key="kind.name" class="krow">
                 <span class="kname">{{ kind.name }}</span>
@@ -60,23 +60,23 @@ const KINDS = [
           </div>
         </section>
         <section class="man-st" data-mode="6" data-chaos="0">
-          <h2 data-in="0">Jensen leaves you the last word.</h2>
+          <h2 data-in="0">You get the last word.</h2>
           <div>
-            <p data-in="160">Agents are told to plan and wait. The git guard keeps them off protected branches. You review the pull request and merge it.</p>
+            <p data-in="160">Agents are told to plan and then wait for you. The git guard keeps them off protected branches. You review the pull request and you merge it.</p>
             <div data-play="plan" class="proof proof-plan"><PlanPane /></div>
           </div>
         </section>
         <section class="man-st" data-mode="5" data-chaos="0">
-          <h2 data-in="0">Jensen sells no tokens.</h2>
+          <h2 data-in="0">We’re not selling tokens.</h2>
           <div>
-            <p data-in="160">Jensen runs the assistant you already pay for. It earns nothing when that assistant reads more, so it helps it read less.</p>
+            <p data-in="160">Jensen runs on the assistant you already pay for. We don’t make a cent when it reads more, so we’d rather it read less.</p>
             <div data-play="cost" class="proof proof-cost"><InspectorPane compact /></div>
           </div>
         </section>
         <section class="man-st" data-mode="3" data-chaos="0">
-          <h2 data-in="0">Jensen never sends us your code.</h2>
+          <h2 data-in="0">Your code’s none of our business.</h2>
           <div>
-            <p data-in="160">No account, no telemetry, no crash reports. Setup shows what Jensen contacts and what it sends.</p>
+            <p data-in="160">No account, no telemetry, no crash reports. Setup shows you what Jensen talks to and what it sends.</p>
             <div data-play="guard" class="proof proof-guard"><TerminalPane /></div>
             <SiteButton to="/demo" class="man-try">Try it here</SiteButton>
           </div>

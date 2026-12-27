@@ -13,13 +13,13 @@ import { clamp, docTop, entrances, HEADER, useMotion, viewHeight } from './motio
 import { addZone } from './scroll'
 
 const STOPS = [
-  { title: 'Map', text: 'Jensen reads your imports and shows what the change reaches.', pane: AskPane },
-  { title: 'Plan', text: 'The agent writes a plan. Jensen puts it in front of you.', pane: PlanPane },
-  { title: 'Build', text: 'Each plan gets its own branch, so nobody trips over anybody.', pane: DiffPane },
-  { title: 'Guard', text: 'Jensen’s git guard keeps secrets out and history in.', pane: TerminalPane },
-  { title: 'Check', text: 'CI from the repos you follow, right inside Jensen.', pane: PipelinePane },
-  { title: 'Provision', text: 'Jensen draws your Terraform. Read it before you apply.', pane: InfraPane },
-  { title: 'Measure', text: 'Then Jensen tells you roughly what it all cost.', pane: InspectorPane },
+  { title: 'Map', text: 'They ask what a change reaches. You see it drawn out.', pane: AskPane },
+  { title: 'Plan', text: 'They write up what they want to do. You say yes, or send it back.', pane: PlanPane },
+  { title: 'Build', text: 'Every plan gets its own branch, so they aren’t stepping on each other.', pane: DiffPane },
+  { title: 'Guard', text: 'Jensen stops them committing secrets or pushing over history.', pane: TerminalPane },
+  { title: 'Check', text: 'CI runs and their logs, without leaving Jensen.', pane: PipelinePane },
+  { title: 'Provision', text: 'Your Terraform shows up as a map. Have a look before you apply.', pane: InfraPane },
+  { title: 'Measure', text: 'And you see roughly what they cost you.', pane: InspectorPane },
 ]
 
 const root = useTemplateRef<HTMLElement>('root')
@@ -59,8 +59,8 @@ useMotion(root, () => {
   <section ref="root" class="line">
     <div ref="pin" class="line-pin">
       <div class="line-head g2 wrap">
-        <h2 data-in="0">Jensen stays with the change.</h2>
-        <p data-in="160">From the first question to the merge, for you and your agents.</p>
+        <h2 data-in="0">They build. You follow along.</h2>
+        <p data-in="160">Diagrams, docs, plans and logs, so you always know where they’re at.</p>
       </div>
       <div class="line-window">
         <div ref="track" class="line-track">

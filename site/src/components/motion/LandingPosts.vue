@@ -31,7 +31,7 @@ function turn(open: number[], position: number) {
     <FanCards :items="items" @turn="turn">
       <template #head>
         <div class="posts-head wrap">
-          <h2 data-in="0">How we build it.</h2>
+          <h2 data-in="0">How we’re building it.</h2>
           <SiteButton to="/blog" variant="secondary">All posts</SiteButton>
         </div>
       </template>
