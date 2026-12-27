@@ -1,0 +1,51 @@
+@import './tokens.css';
+@import './breakpoints.css';
+
+@property --fill {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-site); font-size: 18px; line-height: 1.45; letter-spacing: -0.008em; }
+a { color: var(--ink); }
+::selection { background: var(--selection); color: var(--ink); }
+:focus-visible { outline: 2px solid var(--blue-on-dark); outline-offset: 3px; }
+button { font: inherit; cursor: pointer; }
+[role='button'], summary { cursor: pointer; }
+h1, h2, h3 { font-weight: 500; letter-spacing: -0.04em; line-height: 1.05; }
+.page { position: relative; overflow-x: clip; }
+.wrap { padding-left: var(--page-pad); padding-right: var(--page-pad); }
+.sect { padding: var(--section-pad-y) var(--page-pad); }
+.g2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; }
+.g4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 24px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip-link { position: absolute; left: var(--page-pad); top: -80px; z-index: var(--z-sheet); background: var(--ink); color: var(--paper); padding: 12px 16px; border-radius: var(--radius-button); }
+.skip-link:focus { top: 8px; }
+
+.p-button.b1, .p-button.b0 {
+  --bg: var(--blue); --fg: var(--panel); --hv: var(--ink); --hc: var(--panel);
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  height: 48px; padding: 0 20px; border: 0; border-radius: var(--radius-button-lg);
+  font-family: inherit; font-size: 16px; font-weight: 500; text-decoration: none; color: var(--fg);
+  background: radial-gradient(circle at var(--x, 50%) var(--y, 50%), var(--hv) calc(var(--fill, 0px) - 0.7px), transparent var(--fill, 0px)) var(--bg);
+  transition: --fill 0.24s cubic-bezier(0.5, 0.1, 0.8, 0.5), color 0.16s ease, transform 0.16s var(--ease-press);
+}
+.p-button.b0 { --bg: var(--surface); --fg: var(--ink); }
+.p-button.b0.on { --bg: var(--paper); }
+.p-button.b1:active, .p-button.b0:active { transform: scale(0.97); }
+@media (hover: hover) {
+  .p-button.b1:hover, .p-button.b0:hover {
+    --fill: 300px; color: var(--hc);
+    transition: --fill 0.85s cubic-bezier(0.4, 0.2, 0.2, 1), color 0.3s ease, transform 0.16s var(--ease-press);
+  }
+}
+
+.ln { background: linear-gradient(var(--blue), var(--blue)) 0 calc(100% - 14px) / 0 1px no-repeat; transition: background-size 0.35s var(--ease-out-expo); }
+.ln:hover, .ln[aria-current] { background-size: 100% 1px; }
+
+@media (--reduced-motion) {
+  .ln, .p-button.b1, .p-button.b0 { transition: none; }
+}

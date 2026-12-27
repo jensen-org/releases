@@ -1,0 +1,8 @@
+commit-msg:
+  commands:
+    commitlint:
+      run: cd site && bunx commitlint --edit "$(cd .. && realpath {1})"
+pre-push:
+  commands:
+    secrets:
+      run: gitleaks git . --no-banner --redact

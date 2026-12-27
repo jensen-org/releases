@@ -1,0 +1,6 @@
+.DS_Store
+.env*
+!.env.example
+.jensen/
+.claude/
+.playwright-mcp/

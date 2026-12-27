@@ -1,0 +1,7 @@
+<script setup lang="ts">
+import '../../styles/app.css'
+</script>
+
+<template>
+  <div class="pn" role="img" aria-label="A plan waiting for approval, with its blast radius, steps and acceptance criteria"><div class="hd"><span class="gr"></span><span class="tab">Plan</span><span class="tabo">Chat</span><span class="tabo">Live diff</span><span class="tabo">Inspector</span></div><div class="bd"><div class="bx row approval"><span class="medium grow">Plan approval</span><span class="bt2">Request changes</span><span class="bt1">Approve</span></div><span class="pl start mt4">Draft</span><span class="title">Rate limit the public API without touching the routes</span><div><span class="sech">What I understood</span>One noisy client can starve everyone else. Add a token bucket in front of /v1. Health checks stay outside it.</div><div><span class="sech">Blast radius</span>The limiter reads cache.ts, which has 24 dependents. It only calls it, so none of them change.</div><div><span class="sech">Steps</span><div class="stack"><span class="row"><span class="tickbox"></span>Add a token bucket in middleware/rate-limit.ts</span><span class="row"><span class="tickbox"></span>Read the limits from config.ts</span><span class="row"><span class="tickbox"></span>Mount it in server.ts, before the session check</span><span class="row"><span class="tickbox"></span>Cover the burst and the retry header with tests</span></div></div><div><span class="sech">Acceptance criteria</span><span class="mo">make check</span></div></div></div>
+</template>
