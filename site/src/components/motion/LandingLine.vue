@@ -13,13 +13,13 @@ import { clamp, docTop, entrances, HEADER, useMotion, viewHeight } from './motio
 import { addZone } from './scroll'
 
 const STOPS = [
-  { title: 'Map', text: 'Ask what a change reaches. The answer comes from your imports.', pane: AskPane },
-  { title: 'Plan', text: 'The agent writes it. You approve it or send it back.', pane: PlanPane },
-  { title: 'Build', text: 'One branch per plan, so agents don’t collide.', pane: DiffPane },
-  { title: 'Guard', text: 'Secrets stay out of commits. Pushes can’t drop history.', pane: TerminalPane },
-  { title: 'Check', text: 'CI runs from the repos you follow, in one pane.', pane: PipelinePane },
-  { title: 'Provision', text: 'Your Terraform as a map. Review before you apply.', pane: InfraPane },
-  { title: 'Measure', text: 'What each session cost, roughly, and where the time went.', pane: InspectorPane },
+  { title: 'Map', text: 'Jensen reads your imports and shows what the change reaches.', pane: AskPane },
+  { title: 'Plan', text: 'The agent writes a plan. Jensen puts it in front of you.', pane: PlanPane },
+  { title: 'Build', text: 'Each plan gets its own branch, so nobody trips over anybody.', pane: DiffPane },
+  { title: 'Guard', text: 'Jensen’s git guard keeps secrets out and history in.', pane: TerminalPane },
+  { title: 'Check', text: 'CI from the repos you follow, right inside Jensen.', pane: PipelinePane },
+  { title: 'Provision', text: 'Jensen draws your Terraform. Read it before you apply.', pane: InfraPane },
+  { title: 'Measure', text: 'Then Jensen tells you roughly what it all cost.', pane: InspectorPane },
 ]
 
 const root = useTemplateRef<HTMLElement>('root')
@@ -59,8 +59,8 @@ useMotion(root, () => {
   <section ref="root" class="line">
     <div ref="pin" class="line-pin">
       <div class="line-head g2 wrap">
-        <h2 data-in="0">From task to merge.</h2>
-        <p data-in="160">Same steps for you and your agents. Step in whenever you like.</p>
+        <h2 data-in="0">Jensen stays with the change.</h2>
+        <p data-in="160">From the first question to the merge, for you and your agents.</p>
       </div>
       <div class="line-window">
         <div ref="track" class="line-track">

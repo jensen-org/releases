@@ -29,14 +29,14 @@ const KINDS = [
           <p>We kept watching agents edit files without knowing what leaned on them. Things broke somewhere else.</p>
         </section>
         <section class="man-st" data-mode="1" data-chaos="0">
-          <h2 data-in="0">No line is better than a wrong one.</h2>
+          <h2 data-in="0">Jensen would sooner leave a gap than guess.</h2>
           <div>
             <p data-in="160">You check a blank spot. You trust a line. So our lines come from your source, and a mere name match is listed apart.</p>
             <div data-play="ask" class="proof proof-ask"><AskPane /></div>
           </div>
         </section>
         <section class="man-st" data-mode="7" data-chaos="0">
-          <h2 data-in="0">We say when we don’t know.</h2>
+          <h2 data-in="0">When Jensen doesn’t know, it says so.</h2>
           <div>
             <p data-in="160">Four kinds of fact, kept apart.</p>
             <div data-play="kinds" class="kinds">
@@ -60,21 +60,21 @@ const KINDS = [
           </div>
         </section>
         <section class="man-st" data-mode="6" data-chaos="0">
-          <h2 data-in="0">You get the last word.</h2>
+          <h2 data-in="0">Jensen leaves you the last word.</h2>
           <div>
             <p data-in="160">Agents are told to plan and wait. The git guard keeps them off protected branches. You review the pull request and merge it.</p>
             <div data-play="plan" class="proof proof-plan"><PlanPane /></div>
           </div>
         </section>
         <section class="man-st" data-mode="5" data-chaos="0">
-          <h2 data-in="0">We do not sell tokens.</h2>
+          <h2 data-in="0">Jensen sells no tokens.</h2>
           <div>
-            <p data-in="160">Use the assistant you already pay for. We earn nothing when it reads more, so we help it read less.</p>
+            <p data-in="160">Jensen runs the assistant you already pay for. It earns nothing when that assistant reads more, so it helps it read less.</p>
             <div data-play="cost" class="proof proof-cost"><InspectorPane compact /></div>
           </div>
         </section>
         <section class="man-st" data-mode="3" data-chaos="0">
-          <h2 data-in="0">Your code never reaches us.</h2>
+          <h2 data-in="0">Jensen never sends us your code.</h2>
           <div>
             <p data-in="160">No account, no telemetry, no crash reports. Setup shows what Jensen contacts and what it sends.</p>
             <div data-play="guard" class="proof proof-guard"><TerminalPane /></div>

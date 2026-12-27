@@ -8,7 +8,7 @@ import { AUTHOR_URL, REPO_URL, SITE_URL } from './links'
 interface PageSeo { title: string; description: string; image: string; noindex?: boolean }
 
 const PAGES: Record<string, PageSeo> = {
-  home: { title: 'Jensen: the AI IDE for large, complex codebases', description: 'A free AI IDE for large codebases. See what a change will touch before your agent builds it. For macOS and Linux.', image: 'home' },
+  home: { title: 'Jensen: the AI IDE for large, complex codebases', description: 'Jensen is a free AI IDE for large codebases. It lets you and your agents know what a change will touch. macOS and Linux.', image: 'home' },
   demo: { title: 'Try Jensen in your browser | Jensen AI IDE', description: 'Try the Jensen AI IDE in your browser. Run an agent, follow the imports and edit the code. Nothing to install.', image: 'demo' },
   manifesto: { title: 'Never guess: the Jensen manifesto', description: 'Why Jensen maps your imports, admits what it doesn’t know and asks agents to plan first.', image: 'manifesto' },
   blog: { title: 'Notes on building Jensen | Jensen blog', description: 'Engineering posts on building an AI IDE for large codebases: code maps, import resolution and git guards for coding agents.', image: 'blog' },

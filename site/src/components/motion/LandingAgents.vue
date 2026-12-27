@@ -64,8 +64,8 @@ const moving = useMotion(root, () => {
       <div class="agents-piece"><AgentShape :index="Math.max(0, chosen)" /></div>
       <div class="agents-grid g2">
         <div>
-          <h2>Bring your own agent.</h2>
-          <p class="agents-intro">Keep your model and your account. Connect GitHub, GitLab or Jira with your own login.</p>
+          <h2>Your agent, with Jensen behind it.</h2>
+          <p class="agents-intro">Keep your model and your account. Jensen hands your agent the map.</p>
           <ul :class="['agents-list', { picking: chosen >= 0 }]">
             <li v-for="(agent, i) in AGENTS" :key="agent.name" class="agent" :data-on="chosen === i ? 1 : 0" tabindex="0" @pointerenter="hover(i)" @focus="hover(i)" @click="hover(i)">
               <span class="agent-name">{{ agent.name }}</span>

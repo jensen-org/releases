@@ -32,7 +32,7 @@ useMotion(root, () => {
 <template>
   <section id="download" ref="root" class="dl sect">
     <div class="dl-head g2">
-      <h2 data-in="0">Point it at your code.</h2>
+      <h2 data-in="0">Give your agents Jensen.</h2>
       <p data-in="160">Free for work. No account, no telemetry. Your code goes only where you send it: your assistant and your git host.</p>
     </div>
     <div class="os">
