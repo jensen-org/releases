@@ -1,7 +1,11 @@
 import { definePreset } from '@primeuix/themes'
-import Aura from '@primeuix/themes/aura'
+import badge from '@primeuix/themes/aura/badge'
+import base from '@primeuix/themes/aura/base'
+import button from '@primeuix/themes/aura/button'
+import inputtext from '@primeuix/themes/aura/inputtext'
+import textarea from '@primeuix/themes/aura/textarea'
 
-export const jensenPreset = definePreset(Aura, {
+export const jensenPreset = definePreset({ ...base, components: { badge, button, inputtext, textarea } }, {
   semantic: {
     primary: Object.fromEntries(
       ['50', '100', '200', '300', '400', '500', '600', '700', '800', '900', '950'].map((step) => [step, 'var(--blue)']),

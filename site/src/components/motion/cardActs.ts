@@ -1,4 +1,5 @@
-import { createTimeline, stagger, utils, type Timeline } from 'animejs'
+import { createTimeline, type Timeline } from 'animejs/timeline'
+import { set, stagger } from 'animejs/utils'
 
 type Act = (card: HTMLElement, timeline: Timeline) => void
 
@@ -85,7 +86,7 @@ const plan: Act = (card, timeline) => {
     skeleton.appendChild(bar)
   }
   body.appendChild(skeleton)
-  utils.set(c[0]!, { opacity: 0.35 })
+  set(c[0]!, { opacity: 0.35 })
   timeline
     .add(children(skeleton), { opacity: [1, 0.35], duration: 450, loop: 3, alternate: true, ease: 'inOut(1)', delay: stagger(50) }, 0)
     .add(skeleton, { opacity: 0, duration: 250 }, 1900)
@@ -104,7 +105,7 @@ const plan: Act = (card, timeline) => {
 
 const cost: Act = (card, timeline) => {
   all(card, '.big').forEach((el, i) => counted(timeline, el, 250 + i * 120, 1800))
-  utils.set(all(card, '.slice'), { transformOrigin: '0 50%' })
+  set(all(card, '.slice'), { transformOrigin: '0 50%' })
   timeline.add(all(card, '.slice'), { scaleX: [0, 1], duration: 800, delay: stagger(700), ease: 'inOut(2)' }, 800).add(all(card, 'tr'), { ...rise(8, 450), delay: stagger(160) }, 1800)
   all(card, 'tr').forEach((row, i) => ruleAfter(timeline, row, 2250 + i * 160))
 }

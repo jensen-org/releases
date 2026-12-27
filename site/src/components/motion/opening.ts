@@ -1,4 +1,4 @@
-import { utils as anime } from 'animejs'
+import { set } from 'animejs/utils'
 import { gsap } from 'gsap'
 import type { Ref } from 'vue'
 import { BREAKPOINT } from '@/lib/breakpoints'
@@ -101,8 +101,8 @@ export function useOpening(refs: OpeningRefs) {
       const v = Math.floor(value) + smooth(0.25, 0.75, value % 1)
       const ones = v % 10
       const tens = Math.floor(v / 10) + Math.max(0, ones - 9)
-      anime.set(digits[0]!, { translateY: `${-tens}em` })
-      anime.set(digits[1]!, { translateY: `${-ones}em` })
+      set(digits[0]!, { translateY: `${-tens}em` })
+      set(digits[1]!, { translateY: `${-ones}em` })
     }
 
     const paint = (now: number) => {
