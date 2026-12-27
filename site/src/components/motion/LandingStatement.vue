@@ -18,9 +18,9 @@ useStatement({ root, inner, column, editor, tally, liquid })
     <div ref="inner" class="say-in">
       <div ref="editor" class="edr" aria-hidden="true" v-html="editorMarkup"></div>
       <div ref="column" class="say-col">
-        <p>Agents write code faster than we can keep track of it.</p>
-        <p>Before, we grepped around and hoped we’d found everything.</p>
-        <p>With Jensen you ask what a change reaches, and read the plan first.</p>
+        <p>Your agents are fast.</p>
+        <p>Your codebase is big.</p>
+        <p>Know what a change will touch.</p>
       </div>
       <svg class="liquid-defs" aria-hidden="true" width="0" height="0">
         <filter id="say-liquid" ref="liquid" x="-4%" y="-8%" width="108%" height="116%" color-interpolation-filters="sRGB">

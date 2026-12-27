@@ -13,13 +13,13 @@ import { clamp, docTop, entrances, HEADER, useMotion, viewHeight } from './motio
 import { addZone } from './scroll'
 
 const STOPS = [
-  { title: 'Map', text: 'Ask which files a change reaches. Jensen reads the answer from your imports.', pane: AskPane },
-  { title: 'Plan', text: 'The agent writes the plan. You approve it, or send it back.', pane: PlanPane },
-  { title: 'Build', text: 'Each plan gets its own branch and worktree, so agents can work side by side.', pane: DiffPane },
-  { title: 'Guard', text: 'A git guard blocks commits with secrets and pushes that drop commits.', pane: TerminalPane },
-  { title: 'Check', text: 'Watch CI runs from the repositories you follow in one pane.', pane: PipelinePane },
-  { title: 'Provision', text: 'See your Terraform as a map, and review a plan before you apply it.', pane: InfraPane },
-  { title: 'Measure', text: 'See each session’s estimated cost and where its time went.', pane: InspectorPane },
+  { title: 'Map', text: 'Ask what a change reaches. The answer comes from your imports.', pane: AskPane },
+  { title: 'Plan', text: 'The agent writes it. You approve it or send it back.', pane: PlanPane },
+  { title: 'Build', text: 'One branch per plan, so agents don’t collide.', pane: DiffPane },
+  { title: 'Guard', text: 'Secrets stay out of commits. Pushes can’t drop history.', pane: TerminalPane },
+  { title: 'Check', text: 'CI runs from the repos you follow, in one pane.', pane: PipelinePane },
+  { title: 'Provision', text: 'Your Terraform as a map. Review before you apply.', pane: InfraPane },
+  { title: 'Measure', text: 'What each session cost, roughly, and where the time went.', pane: InspectorPane },
 ]
 
 const root = useTemplateRef<HTMLElement>('root')
@@ -59,8 +59,8 @@ useMotion(root, () => {
   <section ref="root" class="line">
     <div ref="pin" class="line-pin">
       <div class="line-head g2 wrap">
-        <h2 data-in="0">From a task to a merged branch.</h2>
-        <p data-in="160">The steps are the same whether you or an agent writes the code, and you can step in at any of them.</p>
+        <h2 data-in="0">From task to merge.</h2>
+        <p data-in="160">Same steps for you and your agents. Step in whenever you like.</p>
       </div>
       <div class="line-window">
         <div ref="track" class="line-track">

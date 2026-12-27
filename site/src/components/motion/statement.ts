@@ -7,9 +7,9 @@ import { liquidFilter } from './liquid'
 import { addZone, step } from './scroll'
 
 export const FACTS = [
-  { value: 12480, share: 1, label: 'files in our example repository' },
+  { value: 12480, share: 1, label: 'files in this example' },
   { value: 200, share: 200 / 12480, label: 'fit in an agent’s window at once' },
-  { value: 1, share: 1, label: 'map of which file imports which' },
+  { value: 1, share: 1, label: 'map of who imports whom' },
 ]
 
 const REVEAL = 0.45

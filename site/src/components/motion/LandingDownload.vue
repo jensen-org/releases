@@ -32,8 +32,8 @@ useMotion(root, () => {
 <template>
   <section id="download" ref="root" class="dl sect">
     <div class="dl-head g2">
-      <h2 data-in="0">Try it on your own code.</h2>
-      <p data-in="160">Free for work use, with no account or telemetry. We run no server, so your code goes to the assistant and git host you connect.</p>
+      <h2 data-in="0">Point it at your code.</h2>
+      <p data-in="160">Free for work. No account, no telemetry. Your code goes only where you send it: your assistant and your git host.</p>
     </div>
     <div class="os">
       <div v-for="system in SYSTEMS" :key="system.name" :class="['os-card', { dk: system.dark }]">

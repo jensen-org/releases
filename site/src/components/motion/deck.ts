@@ -5,12 +5,12 @@ import { clearStyles, docTop, HEADER, smooth, useMotion, useTick, viewHeight } f
 import { addZone, step } from './scroll'
 
 export const SCREENS = [
-  { title: 'Run the agent', text: 'The agent reads the map, writes a plan and waits. Then it builds on its own branch.', command: 'work' },
-  { title: 'Trace a file', text: 'Every file a change to money.ts can reach, up to five imports away. Try another file.', command: 'graph' },
-  { title: 'Edit the code', text: 'Type in the editor. Change an import and the graph follows.', command: 'edit' },
-  { title: 'Follow pipelines', text: 'CI runs from each repository you follow, next to the code graph.', command: 'pipelines' },
-  { title: 'Map the infrastructure', text: 'Your Terraform as a map. The thick outline is what’s about to change.', command: 'infra' },
-  { title: 'Inspect the cost', text: 'One session’s tokens, time, compactions and commands.', command: 'cost' },
+  { title: 'Run the agent', text: 'It reads the map, writes a plan and waits for you.', command: 'work' },
+  { title: 'Trace a file', text: 'What a change to money.ts can reach. Pick another file.', command: 'graph' },
+  { title: 'Edit the code', text: 'Change an import and watch the graph move.', command: 'edit' },
+  { title: 'Follow pipelines', text: 'CI runs, right next to the code.', command: 'pipelines' },
+  { title: 'Map the infrastructure', text: 'The thick outline is what changes next.', command: 'infra' },
+  { title: 'Inspect the cost', text: 'Where one session’s tokens and time went.', command: 'cost' },
 ]
 
 export function useDeck(root: Ref<HTMLElement | null>) {

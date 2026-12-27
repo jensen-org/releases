@@ -8,9 +8,9 @@ import { AUTHOR_URL, REPO_URL, SITE_URL } from './links'
 interface PageSeo { title: string; description: string; image: string; noindex?: boolean }
 
 const PAGES: Record<string, PageSeo> = {
-  home: { title: 'Jensen: the AI IDE for large, complex codebases', description: 'Jensen is a free AI IDE for large codebases. See which files a change reaches, and have coding agents plan before they build. macOS and Linux.', image: 'home' },
-  demo: { title: 'Try Jensen in your browser | Jensen AI IDE', description: 'Try the Jensen AI IDE in your browser. Run a scripted agent, see which files import money.ts and edit the code. Nothing to install.', image: 'demo' },
-  manifesto: { title: 'Never guess: the Jensen manifesto', description: 'Why we built Jensen to map your imports, say what it doesn’t know and ask coding agents to plan first.', image: 'manifesto' },
+  home: { title: 'Jensen: the AI IDE for large, complex codebases', description: 'A free AI IDE for large codebases. See what a change will touch before your agent builds it. For macOS and Linux.', image: 'home' },
+  demo: { title: 'Try Jensen in your browser | Jensen AI IDE', description: 'Try the Jensen AI IDE in your browser. Run an agent, follow the imports and edit the code. Nothing to install.', image: 'demo' },
+  manifesto: { title: 'Never guess: the Jensen manifesto', description: 'Why Jensen maps your imports, admits what it doesn’t know and asks agents to plan first.', image: 'manifesto' },
   blog: { title: 'Notes on building Jensen | Jensen blog', description: 'Engineering posts on building an AI IDE for large codebases: code maps, import resolution and git guards for coding agents.', image: 'blog' },
   privacy: { title: 'Privacy notice | Jensen', description: 'What jensen-ide.com and the Jensen app collect: no cookies, no account, cookieless visit counts and your rights.', image: 'home' },
   terms: { title: 'Website terms of use | Jensen', description: 'The terms for using jensen-ide.com, its demo and its articles.', image: 'home' },

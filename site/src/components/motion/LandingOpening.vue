@@ -42,7 +42,7 @@ function toDownload(event: MouseEvent) {
       <div ref="lead" class="op-lead g2">
         <div><h1>The AI IDE for large, complex codebases.</h1></div>
         <div>
-          <p class="op-intro">Your agent edits one file and breaks another it never opened. After a while you lose track of where each feature lives. Jensen maps your imports and asks agents to plan before they build.</p>
+          <p class="op-intro">Your agent changes one file and something else breaks. Jensen shows you what depends on what, and has the agent plan before it builds.</p>
           <div class="op-actions">
             <span class="op-buttons">
               <SiteButton href="#download" @click="toDownload">Download</SiteButton>
@@ -60,7 +60,7 @@ function toDownload(event: MouseEvent) {
               <span v-for="column in 2" :key="column" class="dg"><span data-digit><i v-for="(digit, i) in digits" :key="i">{{ digit }}</i></span></span>
             </div>
             <p class="op-depend"><span class="op-total">{{ target.total }} </span>other files depend on <br /><span class="op-mark">{{ target.name }}</span></p>
-            <p class="op-sees">Your agent can ask for that list before editing.</p>
+            <p class="op-sees">Your agent can check the list first.</p>
           </div>
         </div>
       </div>
