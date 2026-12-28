@@ -57,6 +57,10 @@
           {
             "context": "dependencies",
             "integration_id": 15368
+          },
+          {
+            "context": "checks / security",
+            "integration_id": 15368
           }
         ]
       }
