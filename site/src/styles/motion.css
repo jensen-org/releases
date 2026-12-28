@@ -343,4 +343,5 @@ html.x-held { overscroll-behavior-x: none; }
   .man-st p { font-size: clamp(16px, 2.4svh, 20px); }
   .man-side { position: sticky; top: var(--header-h); height: var(--last); min-height: 0; align-self: start; }
   .man-panel { min-height: 0; }
+  .page:has(.man.is-moving, .deck) > .foot { position: sticky; bottom: 0; z-index: var(--z-header); background: var(--paper); }
 }

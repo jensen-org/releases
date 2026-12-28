@@ -39,9 +39,9 @@ export function layout(repo: Repo, radius: number): GraphLayout {
       const A = pos[f.id]!
       const B = pos[t]!
       const same = f.region === target.region
-      const k = same ? 0.52 : 0.3
-      const ma = same ? A.a * 0.3 + mid[f.region] * 0.7 : mid[f.region]
-      const mb = same ? B.a * 0.3 + mid[f.region] * 0.7 : mid[target.region]
+      const k = same ? 1 - Math.min(0.5, Math.abs(B.a - A.a) * 0.6) : 0.3
+      const ma = same ? A.a : mid[f.region]
+      const mb = same ? B.a : mid[target.region]
       edges.push({ s: f.id, t, c: A.c, c2: B.c, p: [A.x, A.y, Math.cos(ma) * radius * k, Math.sin(ma) * radius * k, Math.cos(mb) * radius * k, Math.sin(mb) * radius * k, B.x, B.y] })
     }
   }

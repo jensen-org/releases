@@ -76,11 +76,7 @@ export function useOpening(refs: OpeningRefs) {
       count: 3,
       at: (i) => Math.round(docTop(show) - HEADER + [0, viewHeight() * 0.9 + HEADER, show.offsetHeight][i]!),
       need: (i) => (i === 1 ? 950 : 0),
-      hurry: (i) => {
-        if (i !== 1 || state.done >= 1) return false
-        intro.timeScale(4).play()
-        return true
-      },
+      busy: (i) => i === 1 && state.done < 1,
     })
     skip = zone.next
 

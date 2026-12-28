@@ -1,4 +1,4 @@
-import { readFileSync, writeFileSync } from 'node:fs'
+import { readFileSync, mkdirSync, writeFileSync } from 'node:fs'
 import { selectRelease } from './select-release.ts'
 
 const repository = 'jensen-org/releases'
@@ -14,4 +14,5 @@ async function feed(): Promise<unknown> {
   return response.json()
 }
 
+mkdirSync(new URL('../data/', import.meta.url), { recursive: true })
 writeFileSync(new URL('../data/release.json', import.meta.url), `${JSON.stringify(selectRelease(await feed()), null, 2)}\n`)

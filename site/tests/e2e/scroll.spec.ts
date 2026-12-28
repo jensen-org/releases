@@ -69,6 +69,8 @@ test.describe('landing wheel', () => {
   test('a continuous stream walks to the end and back without stalling', async ({ page }) => {
     test.setTimeout(200_000)
     const bottom = await end(page)
+    await page.mouse.wheel(0, 100)
+    await expect(page.locator('.op-gate')).toBeVisible({ timeout: 20_000 })
     const down = await stream(page, 100, async () => (await y(page)) >= bottom - 4)
     expect(down.longest, `slowest step at ${down.where}`).toBeLessThan(3500)
     await settled(page)
@@ -82,6 +84,17 @@ test.describe('landing wheel', () => {
       await page.waitForTimeout(16)
     }
     expect(await settled(page)).toBeGreaterThan(100)
+  })
+
+  test('more scrolling does not speed up the opening', async ({ page }) => {
+    await page.mouse.wheel(0, 100)
+    await page.waitForTimeout(1600)
+    for (let i = 0; i < 8; i++) {
+      await page.mouse.wheel(0, 100)
+      await page.waitForTimeout(150)
+    }
+    await page.waitForTimeout(1500)
+    await expect(page.locator('.op-gate')).toBeHidden()
   })
 
   test('a hold bar fills with the wheel, drains, then lets go', async ({ page }) => {
@@ -216,6 +229,20 @@ test.describe('demo and manifesto wheel', () => {
     for (let i = 0; i < 9; i++) await page.mouse.wheel(0, 100)
     const view = await page.evaluate(() => innerHeight - 60)
     expect(Math.abs((await settled(page)) - start - 0.6 * view)).toBeLessThanOrEqual(4)
+  })
+
+  test('the manifesto keeps the footer on screen', async ({ page }) => {
+    await page.goto('/manifesto')
+    await expect(page.locator('.man.is-moving')).toBeAttached()
+    await expect(page.locator('footer.foot')).toBeInViewport()
+    await jump(page, await top(page, '.man-acts'))
+    await expect(page.locator('footer.foot')).toBeInViewport()
+  })
+
+  test('the demo keeps the footer on screen', async ({ page }) => {
+    await page.goto('/demo')
+    await expect(page.locator('.deck')).toBeAttached()
+    await expect(page.locator('footer.foot')).toBeInViewport()
   })
 
   test('one inertia burst moves one manifesto statement, a huge delta too', async ({ page }) => {

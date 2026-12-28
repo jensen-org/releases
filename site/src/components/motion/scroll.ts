@@ -14,7 +14,7 @@ export interface ZoneOptions {
   at: (i: number) => number
   sideways?: boolean
   flow?: boolean
-  hurry?: (i: number) => boolean
+  busy?: (i: number) => boolean
   need?: (i: number) => number
 }
 
@@ -151,7 +151,7 @@ function wheel(data: VirtualScrollData) {
   const need = direction > 0 ? resting?.zone.need?.(resting.i) : 0
   if (need && target && !moving) {
     const { zone, i } = resting!
-    if (zone.hurry?.(i)) return refuse()
+    if (zone.busy?.(i)) return refuse()
     if (spent && wheeled?.isMomentum && now - landedAt < 1200) return refuse()
     zone.fill = Math.min(1, zone.fill + Math.min(160, Math.abs(delta)) / need)
     zone.fed = now
@@ -177,7 +177,7 @@ function wheel(data: VirtualScrollData) {
     if (sum < STEP) return refuse()
     spent = true
     sum = 0
-    if (direction > 0 && resting?.zone.hurry?.(resting.i)) return refuse()
+    if (direction > 0 && resting?.zone.busy?.(resting.i)) return refuse()
     go(target.y)
     return refuse()
   }
