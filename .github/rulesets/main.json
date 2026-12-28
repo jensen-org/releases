@@ -10,13 +10,7 @@
       "exclude": []
     }
   },
-  "bypass_actors": [
-    {
-      "actor_id": 5,
-      "actor_type": "RepositoryRole",
-      "bypass_mode": "pull_request"
-    }
-  ],
+  "bypass_actors": [],
   "rules": [
     {
       "type": "deletion"
@@ -27,32 +21,42 @@
     {
       "type": "pull_request",
       "parameters": {
-        "required_approving_review_count": 1,
-        "require_code_owner_review": true,
+        "required_approving_review_count": 0,
+        "require_code_owner_review": false,
         "dismiss_stale_reviews_on_push": true,
         "require_last_push_approval": false,
-        "required_review_thread_resolution": true
+        "required_review_thread_resolution": true,
+        "allowed_merge_methods": [
+          "merge",
+          "squash"
+        ]
       }
     },
     {
       "type": "required_status_checks",
       "parameters": {
         "strict_required_status_checks_policy": false,
+        "do_not_enforce_on_create": true,
         "required_status_checks": [
           {
-            "context": "checks / secrets"
+            "context": "checks / secrets",
+            "integration_id": 15368
           },
           {
-            "context": "checks / site"
+            "context": "checks / site",
+            "integration_id": 15368
           },
           {
-            "context": "policy"
+            "context": "policy",
+            "integration_id": 15368
           },
           {
-            "context": "analyse"
+            "context": "analyse",
+            "integration_id": 15368
           },
           {
-            "context": "dependencies"
+            "context": "dependencies",
+            "integration_id": 15368
           }
         ]
       }

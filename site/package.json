@@ -78,7 +78,6 @@
     "security": "bun scripts/check-dist.ts && gitleaks dir dist --no-banner && gitleaks git .. --no-banner && bun audit --prod && bunx playwright test security",
     "icons": "pwa-assets-generator && mv icons/favicon.ico icons/pwa-*.png icons/maskable-icon-512x512.png public/ && mv icons/apple-touch-icon-180x180.png public/apple-touch-icon.png",
     "deploy": "bun run build:production && wrangler deploy",
-    "deploy:dev": "bun run release:data && bun run build && bun scripts/mark-development.ts && wrangler deploy --env dev",
     "prepare": "cd .. && lefthook install",
     "og": "node scripts/og-images.ts"
   }

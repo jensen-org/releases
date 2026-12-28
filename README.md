@@ -119,4 +119,4 @@ bun run release:data
 bun run dev
 ```
 
-`main` is production and `develop` is development. Open pull requests against `develop`. A merge into `develop` deploys to dev.jensen-ide.com, and a pull request from `develop` into `main` deploys to jensen-ide.com after approval. Both branches refuse direct and forced pushes.
+Work is pushed to `develop`, where every push is checked. A pull request from `develop` into `main` is the only way into `main`, and only `main` deploys to jensen-ide.com, after approval. No branch accepts a forced push.

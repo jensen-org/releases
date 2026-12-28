@@ -16,7 +16,7 @@ Ideas, bug reports and design discussion fall under the Feedback section of the 
 
 ## Branches
 
-Branch from `develop` and open your pull request against it. Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/). `main` is production and only takes `develop`, a `hotfix/` branch or a `release/` branch.
+Fork, branch from `develop` and open your pull request against it. Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/). `main` is production and only takes `develop`, a `hotfix/` branch or a `release/` branch.
 
 ## Submitting code
 
