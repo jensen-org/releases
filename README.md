@@ -1,7 +1,8 @@
 <div align="center">
   <img src=".github/assets/jensen-mark.png" alt="Jensen logo" width="200" height="200">
   <h1>Jensen</h1>
-  <p>An AI IDE for large, complex codebases.</p>
+  <p><strong>The AI IDE for large, complex codebases.</strong></p>
+  <p>Jensen is built for agents first. They get a map of your code, and you follow along.</p>
   <p>
     <a href="#download-and-install">Download</a> ·
     <a href="https://jensen-ide.com/">Website</a> ·
@@ -13,20 +14,63 @@
   </p>
 </div>
 
-## Why we built it
+<!-- screenshot: the workspace -->
 
-Coding agents write code faster than we can keep track of it. An agent edits one file without knowing what depends on it, and something else breaks. After a while you're not sure where a feature lives, so you ask the agent, and it's guessing too.
+## The problem
 
-Jensen is a desktop app, plus a `jensen` command, that works with the coding agent you already use. No coding model ships with it, so your agent keeps its own model and account.
+Agents write code way faster than you can read it. Left alone, they grep around and hope for the best.
 
-## What you get
+| What goes wrong | What Jensen does about it |
+| --- | --- |
+| An agent edits a file with no clue what else uses it. | They can ask what a change reaches before they touch it. |
+| They start coding before anyone agreed on the plan. | They're told to write a plan and wait for your yes. |
+| Two sessions step on each other in one checkout. | Every plan gets its own branch and worktree. |
+| A key ends up in a commit, or a force push eats history. | The git guard blocks both. |
+| You lose track of what a session did and what it cost. | Every session shows its tool calls, changed files, time and estimated cost. |
+| CI logs, Terraform and clusters live somewhere else. | They have panes right next to the code. |
 
-- **A map of your imports.** It shows which file imports which, so you can ask what a change reaches. It's built from files, not from calls between services. A language without a grammar, or a file that doesn't parse, leaves gaps.
-- **A plan before the code.** Agents are told to write a plan and wait for your approval. Each plan gets its own branch and worktree. This is an instruction, not a technical lock, so an agent can still mark a plan approved.
-- **A git guard.** It blocks commits that carry secrets and pushes that would drop commits from the remote. It also stops agents from committing to protected branches or deleting them.
-- **A view of each session.** You can see its tool calls, the files it changed, how long it took and an estimate of what it cost.
+## What it does
 
-There are also panes for CI pipelines, Terraform and Kubernetes clusters.
+**It maps your imports.** Jensen shows which file imports which, so you and your agents can see what a change reaches. The map comes from your files, not from calls between services. A language without a grammar, or a file that doesn't parse, leaves a gap, and Jensen says so instead of guessing.
+
+<!-- screenshot: the graph -->
+
+**It puts a plan before the code.** Agents write a spec or a plan, you read it, then you approve it or send it back. Waiting for you is an instruction, not a technical lock, so an agent can still mark a plan approved.
+
+<!-- screenshot: a plan waiting for approval -->
+
+**It lets you follow along.** Ask questions about the code, read the diff and the docs, and open any session to see what happened.
+
+<!-- screenshot: a session with its trace and cost -->
+
+**It works with your agent.** Claude Code, Codex, Gemini CLI, OpenCode, Hermes and Antigravity. No coding model ships with Jensen, so they keep their own model and account.
+
+## The software factory
+
+The idea is one loop, from a ticket to production and back. Each tool you already use stays in charge of its own data. Jensen links them, so nobody has to carry the context from tab to tab.
+
+```mermaid
+flowchart LR
+    T["Ticket"] --> S["Spec and plan"] --> A["Session and branch"]
+    A --> R["Pull request"] --> P["Pipeline"] --> D["Production"]
+    D --> M["Signal"] --> T
+```
+
+It isn't all there yet. Here's where each stage stands:
+
+| Stage | Today | Still to come |
+| --- | --- | --- |
+| Ticket | Issue links, a board and a work panel | Parent and sub items |
+| Plan | Specs, plans and chains of plans | |
+| Build | Sessions and worktrees | |
+| Review | Pull requests panel and posted reviews | |
+| Deliver | CI runs, a production deploy gate and release tags | Jenkins |
+| Run | Kubernetes pods and Terraform | |
+| Watch | Pod logs | Alerts and error groups that start a fix |
+
+Your branch rules live in one file in the project, `.jensen/config/sdlc.json`. It says which branch is production, and every agent is told to stay off it.
+
+<!-- screenshot: pipelines or infrastructure -->
 
 ## Download and install
 
