@@ -119,4 +119,4 @@ bun run release:data
 bun run dev
 ```
 
-Work is pushed to `develop`, where every push is checked. A pull request from `develop` into `main` is the only way into `main`, and only `main` deploys to jensen-ide.com, after approval. No branch accepts a forced push.
+Only the code owner can push to `develop`, where every push is checked. Everyone else opens a pull request, which needs passing checks and the code owner’s review. A pull request from `develop` into `main` is the only way into `main`, and only `main` deploys to jensen-ide.com, after approval. No branch accepts a forced push.
