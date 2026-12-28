@@ -3,8 +3,6 @@ name: ci
 on:
   pull_request:
     branches: [main, develop]
-  push:
-    branches: [develop]
 
 permissions:
   contents: read
@@ -18,7 +16,6 @@ jobs:
     uses: ./.github/workflows/checks.yml
 
   policy:
-    if: github.event_name == 'pull_request'
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -44,7 +41,6 @@ jobs:
         run: cd site && bunx commitlint --from "$BASE" --to "$TIP"
 
   dependencies:
-    if: github.event_name == 'pull_request'
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1

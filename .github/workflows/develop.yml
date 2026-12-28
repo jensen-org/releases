@@ -1,0 +1,16 @@
+name: develop
+
+on:
+  push:
+    branches: [develop]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: develop
+  cancel-in-progress: true
+
+jobs:
+  develop:
+    uses: ./.github/workflows/checks.yml
